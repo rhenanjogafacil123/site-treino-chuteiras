@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chuta Aí | Chuteiras (loja fictícia de aula)</title>
+<meta name="description" content="Projeto de aula: vitrine de chuteiras inventadas para campo, society e futsal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lima:#c6ff1a;--preto:#070b08;--claro:#f1f6e9;--t:"Barlow Condensed",Impact,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:500 17px/1.5 Barlow,system-ui,sans-serif;color:#16201a;background:var(--claro)}
+main{overflow-x:clip}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1c8cff;outline-offset:3px}
+.w{width:min(1160px,100% - 36px);margin:auto}
+h1,h2,h3,.logo,.bt,.preco{font-family:var(--t);font-style:italic;font-weight:900;text-transform:uppercase;line-height:.95}
+h2{font-size:clamp(36px,5vw,56px);text-wrap:balance}
+.bt{display:inline-block;border:0;background:var(--lima);color:#0a1006;padding:16px 30px;font-size:22px;text-decoration:none;text-align:center;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:transform .2s}
+.bt:hover{transform:translateY(-3px)}.bt:active{transform:scale(.97)}
+header{position:fixed;inset:0 0 auto;z-index:9;color:#fff;background:#070b08e8;backdrop-filter:blur(10px)}
+header .w{height:62px;display:flex;align-items:center;gap:26px}
+.logo{font-size:28px;text-decoration:none;color:#fff;margin-right:auto;white-space:nowrap}.logo b{color:var(--lima)}
+header nav{display:flex;gap:22px}header nav a{text-decoration:none;font-weight:600;padding:10px 0}header nav a:hover{color:var(--lima)}
+.hero{position:relative;color:#fff;background:radial-gradient(90% 55% at 50% 105%,#2fae3f,#0c3b1c 55%,transparent 80%),linear-gradient(#050807,#0a1a10);padding:96px 0 70px;overflow:hidden;isolation:isolate}
+.luz{position:absolute;top:-60px;width:55vw;height:120%;z-index:-1;opacity:.55;background:conic-gradient(from 150deg at 50% 0,transparent,#eaffb455 30deg,transparent 60deg);animation:luz 7s ease-in-out infinite alternate}
+.luz.a{left:-12vw}.luz.b{right:-12vw;animation-direction:alternate-reverse}
+@keyframes luz{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.hero .w{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:10px}
+h1{font-size:clamp(58px,9vw,122px);line-height:.84}h1 em{color:var(--lima);display:block}
+.hero p{font-size:20px;margin:20px 0 26px;max-width:400px}
+#palco svg{width:100%;height:auto;filter:drop-shadow(0 30px 22px #000b);animation:voa 5s ease-in-out infinite}
+@keyframes voa{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(-8deg) translateY(-18px)}}
+.faixa{background:var(--lima);overflow:hidden;transform:rotate(-1.2deg) scale(1.02);position:relative;z-index:2}
+.faixa div{display:flex;width:max-content;animation:corre 26s linear infinite}
+.faixa span{font:italic 900 26px var(--t);text-transform:uppercase;padding:10px 24px;white-space:nowrap}
+@keyframes corre{to{transform:translateX(-50%)}}
+section{padding:70px 0}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.chip{min-height:46px;min-width:50px;padding:8px 18px;border-radius:10px;border:2px solid #cfd9c6;background:#fff;font-weight:700}
+.chip[aria-pressed=true]{background:var(--preto);border-color:var(--preto);color:var(--lima)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{border:0;text-align:left;background:#fff;border-radius:18px;overflow:hidden;padding:0;transition:transform .25s,box-shadow .25s}
+.card[hidden]{display:none}
+.card .foto{display:block;padding:26px 18px 16px;background:radial-gradient(circle at 50% 40%,#fff,#dde8d0)}
+.card svg{display:block;width:100%;height:auto;transition:transform .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 36px #0c3b1c30}.card:hover svg{transform:rotate(-8deg) scale(1.06)}
+.card .txt{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:16px 18px 20px}
+.card h3{font-size:29px}.preco{font-size:29px;color:#12813a}.card small{font-size:16px;color:#4b584d}
+.pix{background:var(--lima);text-align:center}.pix strong{display:block;font:italic 900 clamp(90px,17vw,190px)/.85 var(--t)}
+footer{background:var(--preto);color:#dfe8da;padding:28px 0}footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+dialog{border:0;padding:0;margin:auto;width:min(960px,100% - 24px);max-height:94dvh;border-radius:22px;background:#fff;color:inherit;overflow:auto}
+dialog::backdrop{background:#030604d9}
+.ficha{display:grid;grid-template-columns:1.15fr 1fr}
+.giro{background:repeating-linear-gradient(90deg,#1f8a35 0 60px,#25993d 60px 120px);display:grid;place-items:center;min-height:430px;perspective:1000px;cursor:grab;touch-action:pan-y;user-select:none;position:relative;overflow:hidden}
+.giro:active{cursor:grabbing}.giro p{position:absolute;bottom:12px;color:#fff;font-weight:700;background:#070b08a8;padding:4px 14px;border-radius:20px}
+.obj{position:relative;width:82%;aspect-ratio:400/230;transform-style:preserve-3d}.obj svg{position:absolute;inset:0;width:100%;height:100%}
+.info{padding:26px;display:grid;gap:16px;align-content:start}.info h2{font-size:42px;padding-right:44px}
+.linha{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.info b{display:block}
+.cor{width:46px;height:46px;border-radius:50%;border:2px solid #0003}.cor[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--preto)}
+.x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:var(--preto);color:#fff;font-size:22px}
+#msg{white-space:pre-line;background:#e2f8d4;border-radius:14px;padding:14px}#msg:empty{display:none}
+.js .sobe{opacity:0;transform:translateY(34px)}.js .sobe.on{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+@media(max-width:820px){header nav{display:none}.hero .w,.ficha{grid-template-columns:1fr}.hero{text-align:center;padding-top:80px}.hero p{margin:14px auto 20px}#palco{grid-row:1}#palco svg{width:min(100%,400px)}
+.grade{grid-template-columns:1fr 1fr;gap:12px}.card .txt{grid-template-columns:1fr;padding:12px}.card h3,.preco{font-size:24px}.card .foto{padding:16px 8px}.giro{min-height:260px}.info{padding:20px}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .sobe{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#topo">Chuta <b>Aí</b></a><nav aria-label="Menu"><a href="#vitrine">Chuteiras</a><a href="#pix">Desconto</a></nav><a class="bt" style="font-size:18px;padding:10px 22px" href="#vitrine">Ver vitrine</a></div></header>
+<main id="topo">
+<div class="hero"><i class="luz a"></i><i class="luz b"></i><div class="w"><div><h1>Entre em <em>campo</em></h1><p>Chuteiras para campo, society e futsal.</p><a class="bt" href="#vitrine">Escolher a minha</a></div><div id="palco"></div></div></div>
+<div class="faixa" aria-hidden="true"><div id="fx"></div></div>
+<section id="vitrine"><div class="w"><h2>Escolha a sua</h2><div class="filtros" id="filtros"></div><div class="grade" id="grade"></div></div></section>
+<section class="pix" id="pix"><div class="w sobe"><strong>10%</strong><h2>de desconto no PIX</h2></div></section>
+</main>
+<footer><div class="w"><a class="logo" href="#topo">Chuta <b>Aí</b></a><span>Projeto de aula. Loja, modelos e preços fictícios.</span></div></footer>
+<dialog id="dlg" aria-labelledby="dn"><button class="x" aria-label="Fechar">✕</button><div class="ficha"><div class="giro" id="giro"><div class="obj" id="obj"></div><p>Arraste para girar</p></div>
+<div class="info"><div><h2 id="dn"></h2><span id="dt"></span></div><div><span class="preco" id="dp" style="font-size:40px"></span><div id="dx"></div></div><div><b>Cor</b><div class="linha" id="dc"></div></div><div><b>Tamanho</b><div class="linha" id="ds"></div></div><button class="bt" id="pedir">Pedir</button><div id="msg" role="status"></div></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s);let n=0;
+// cores: corpo, detalhe, sola
+const M=[
+['Relâmpago','Campo',349,'raio',[['Limão','#c6ff1a','#10160f','#ff6a1a'],['Noite','#1a1f2e','#c6ff1a','#8a5bff'],['Gelo','#f4f7fa','#1c6cff','#1c6cff']]],
+['Hélice','Campo',399,'helice',[['Roxa','#5b2bd6','#ff5fc0','#ffb021'],['Mar','#0e8f8a','#eaffd0','#c6ff1a'],['Preta','#171a18','#c6ff1a','#c6ff1a']]],
+['Várzea','Society',279,'pixel',[['Azul','#1561e0','#ffffff','#10160f'],['Coral','#ff5a4d','#ffe36a','#10160f'],['Branca','#f6f6f2','#12813a','#12813a']]],
+['Maré','Society',299,'onda',[['Turquesa','#19c3c0','#ff3d8b','#103a6b'],['Laranja','#ff8a1a','#3b1a8f','#3b1a8f'],['Preta','#171a18','#19c3c0','#19c3c0']]],
+['Quadra 5','Futsal',249,'hexa',[['Creme','#f3e6c8','#c8332b','#b9773a'],['Verde','#12813a','#c6ff1a','#b9773a'],['Marinho','#13254f','#ffd21a','#f3f3ee']]],
+['Drible','Futsal',269,'pontos',[['Rosa','#ff9fbd','#7a1140','#b9773a'],['Limão','#c6ff1a','#12813a','#f3f3ee'],['Grafite','#3a403d','#ff8a1a','#b9773a']]]];
+const UP='M26 160C22 142 52 128 96 114 136 101 164 80 190 58 201 47 216 45 225 55L234 67C256 80 288 72 306 49 313 40 327 41 331 53 334 84 352 108 350 150 349 166 342 171 326 171L62 173C42 173 29 170 26 160Z';
+const SO='M25 157C70 166 120 158 180 161 240 164 300 158 351 146 353 170 344 179 326 179L64 181C40 181 26 172 25 157Z';
+const F=(a,f)=>a.map(f).join('');
+const TR={Campo:F([54,92,130,262,298,332],x=>`<path d="M${x-13} 176h26l-6 29h-14z"/>`),Society:F([...Array(19).keys()],i=>`<path d="M${46+i*16} 177h11l-2 12h-7z"/>`),Futsal:'<path d="M34 172C120 180 250 180 350 166L347 184Q340 191 326 191H62Q42 190 34 172z"/>'};
+const DE={raio:'<path d="M60 175L150 104 158 132 236 78 226 122 350 92V120L212 156 222 126 146 168 138 142 96 175z"/>',
+helice:`<g fill="none" stroke-width="7"><path d="M40 150Q80 105 120 140T200 125 280 120 360 100"/><path d="M40 125Q80 172 120 132T200 150 280 100 360 130"/></g>`,
+pixel:F([...Array(60).keys()],i=>(i*7%5<2+i%12/5)?`<path d="M${120+i%12*20} ${72+(i/12|0)*20}h20v20h-20z"/>`:''),
+onda:F([0,1,2,3,4],i=>`<path fill="none" stroke-width="${9-i}" d="M20 ${168-i*19}Q80 ${128-i*19} 150 ${158-i*19}T360 ${140-i*19}"/>`),
+hexa:F([...Array(40).keys()],i=>{const x=200+i%8*22+(i/8|0)%2*11,y=72+(i/8|0)*20;return`<path fill="none" stroke-width="3" d="M${x} ${y-12}l10 6v12l-10 6-10-6v-12z"/>`}),
+pontos:F([...Array(90).keys()],i=>`<circle cx="${50+i%15*21+(i/15|0)%2*10}" cy="${66+(i/15|0)*19}" r="${1.5+i%15*.42}"/>`)};
+function boot(m,c,solto){const [,a,b,s]=m[4][c],id='b'+n++;
+return `<svg viewBox="0 0 400 230" aria-hidden="true"><defs><clipPath id="${id}"><path d="${UP}"/></clipPath><linearGradient id="${id}g" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".38"/></linearGradient></defs>${solto?'':'<ellipse cx="190" cy="208" rx="160" ry="8" fill="#0002"/>'}<g fill="${s}">${TR[m[1]]}</g><path d="${UP}" fill="${a}"/><g clip-path="url(#${id})"><g fill="${b}" stroke="${b}" stroke-width="0">${DE[m[3]]}</g><path d="M20 180Q30 128 92 122 74 150 92 180z" fill="#0002"/><path d="M302 180Q292 120 322 60L360 60V180z" fill="#0000001f"/><path d="${UP}" fill="url(#${id}g)"/></g><path d="M225 55L234 67C256 80 288 72 306 49 313 40 327 41 331 53 300 84 250 90 225 55z" fill="#0009"/><path d="M225 55L234 67C256 80 288 72 306 49" fill="none" stroke="${b}" stroke-width="4" stroke-linecap="round"/><g stroke="#0006" stroke-width="8" stroke-linecap="round">${F([0,1,2,3,4],i=>`<path d="M${132+i*18} ${102-i*11}l19 17"/>`)}</g><g stroke="${b}" stroke-width="5" stroke-linecap="round">${F([0,1,2,3,4],i=>`<path d="M${132+i*18} ${100-i*11}l19 17"/>`)}</g><path d="${SO}" fill="${s}"/><path d="M30 164C90 171 240 170 350 152" fill="none" stroke="#fff6" stroke-width="3"/></svg>`}
+const rs=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+$('#palco').innerHTML=boot(M[0],0,1);
+$('#fx').innerHTML='<span>Campo</span><span>Society</span><span>Futsal</span><span>10% no PIX</span>'.repeat(8);
+const cards=M.map((m,i)=>{const c=document.createElement('button');c.type='button';c.className='card sobe';c.innerHTML=`<span class="foto">${boot(m,0)}</span><span class="txt"><h3>${m[0]}</h3><span class="preco">${rs(m[2]).replace(',00','')}</span><small>${m[1]} · ${m[4].length} cores</small></span>`;c.onclick=()=>abre(i);$('#grade').append(c);return c});
+['Todas','Campo','Society','Futsal'].forEach((f,k)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=f;b.setAttribute('aria-pressed',!k);b.onclick=()=>{[...$('#filtros').children].forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach((c,i)=>c.hidden=k>0&&M[i][1]!==f)};$('#filtros').append(b)});
+let m,cor,tam,ang=0,arr=null,auto=false;const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function solido(){const s=m[4][cor],o=$('#obj');let h='';for(let z=-24;z<=24;z+=3){const k=1-Math.pow(Math.abs(z)/24,3)*.045;if(Math.abs(z)<24)h+=`<svg viewBox="0 0 400 230" style="transform:translateZ(${z}px) scale(${k})"><g fill="${s[3]}">${m[1]==='Campo'&&Math.abs(z)<9?'':TR[m[1]]}</g><path d="${UP}" fill="${s[1]}"/><path d="${UP}" fill="#0003"/><path d="M225 55L234 67C256 80 288 72 306 49 313 40 327 41 331 53 300 84 250 90 225 55z" fill="#111"/><path d="${SO}" fill="${s[3]}"/></svg>`;else h+=boot(m,cor,1).replace('<svg ',`<svg style="transform:translateZ(${z}px) scale(${k})" `)}o.innerHTML=h}
+const vira=()=>$('#obj').style.transform=`rotateX(-8deg) rotateY(${ang}deg)`;
+function marca(s,v){[...$(s).children].forEach((x,i)=>x.setAttribute('aria-pressed',i===v))}
+function abre(i){m=M[i];cor=0;tam=null;ang=-24;$('#msg').textContent='';$('#dn').textContent=m[0];$('#dt').textContent=m[1];$('#dp').textContent=rs(m[2]);$('#dx').textContent=rs(m[2]*.9)+' no PIX';
+$('#dc').innerHTML=$('#ds').innerHTML='';m[4].forEach((c,k)=>{const b=document.createElement('button');b.type='button';b.className='cor';b.style.background=`linear-gradient(135deg,${c[1]} 55%,${c[2]} 55%)`;b.setAttribute('aria-label',c[0]);b.onclick=()=>{cor=k;solido();marca('#dc',k);$('#msg').textContent=''};$('#dc').append(b)});marca('#dc',0);
+[37,38,39,40,41,42,43].forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',false);b.onclick=()=>{tam=t;marca('#ds',k);$('#msg').textContent=''};$('#ds').append(b)});
+solido();vira();$('#dlg').showModal();if(!calmo&&!auto){auto=true;requestAnimationFrame(roda)}}
+function roda(){if(!$('#dlg').open){auto=false;return}if(!arr){ang+=.45;vira()}requestAnimationFrame(roda)}
+$('#giro').onpointerdown=e=>{arr={x:e.clientX,a:ang};$('#giro').setPointerCapture(e.pointerId)};
+$('#giro').onpointermove=e=>{if(arr){ang=arr.a+(e.clientX-arr.x)*.7;vira()}};
+$('#giro').onpointerup=$('#giro').onpointercancel=()=>arr=null;
+$('#pedir').onclick=()=>{$('#msg').textContent=tam?`Demonstração. O pedido sairia assim:\n\nOi! Quero a ${m[0]} (${m[1]}), cor ${m[4][cor][0]}, tamanho ${tam}. Preço: ${rs(m[2])}, ou ${rs(m[2]*.9)} no PIX.`:'Escolha o tamanho primeiro.';$('#msg').scrollIntoView({block:'nearest'})};
+$('.x').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.sobe').forEach(x=>o.observe(x))}
+</script>
+</body>
+</html>
