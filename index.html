@@ -23,26 +23,129 @@ dialog{width:min(940px,calc(100% - 32px));max-height:90dvh;padding:0;border:0;bo
 @media(max-width:900px){.wrap{width:calc(100% - 42px)}.hero-in{min-height:330px;gap:15px}.hero h1{font-size:clamp(60px,10vw,100px)}.nav{gap:14px}.nav nav{gap:18px}.grid{gap:25px 15px}.detail-info{padding:32px 22px}.dphoto{min-height:390px}}
 @media(max-width:600px){.wrap{width:calc(100% - 28px)}.top{font-size:11px}.nav{height:62px;gap:10px}.nav nav{display:none}.logo{font-size:30px}.nav .shop{font-size:12px;padding:8px 10px}.hero-in{display:flex;flex-direction:column-reverse;align-items:stretch;padding:17px 0 30px;gap:10px;min-height:0}.hero-visual{padding:0 12px;max-height:245px}.hero-visual .crop{width:90%;max-width:380px}.hero-caption{padding-top:0}.hero .eyebrow{margin-bottom:9px;font-size:11px}.hero h1{font-size:70px;margin-bottom:12px}.hero p{font-size:15px;margin-bottom:19px}.catalog{padding:35px 0 44px}.section-head{margin-bottom:19px}.section-head h2{font-size:42px}.section-head p{font-size:14px}.toolbar{flex-wrap:wrap;gap:8px;margin-bottom:16px}.filters{width:100%}.filter{padding:8px 12px;font-size:14px}.brand-filter{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 12px}.photo{border-radius:4px;aspect-ratio:1.13}.brand{font-size:11px;margin-top:9px}.name{font-size:16px}.meta{font-size:12px}.price{font-size:18px;margin-top:8px}.pix-price{font-size:12px}.arr{display:none}.promo .wrap{align-items:start;flex-direction:column}.promo h2{font-size:31px}.detail{grid-template-columns:1fr}.dphoto{min-height:0;max-height:280px}.dphoto .crop{max-width:420px}.detail-info{padding:22px 18px}.detail-info h2{font-size:34px}.size-grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.logo,h1,.section-head h2,.promo h2{font-style:italic!important}
+.logo{padding-right:5px}
+.top{padding:6px;font-size:13px}
+.nav{height:66px}
+.nav .shop{display:flex;align-items:center;gap:8px;background:white;border:0;font-size:15px;padding:10px 0}
+svg{display:block}
+.hero{background:radial-gradient(ellipse at 75% 42%,#465638 0,transparent 53%),linear-gradient(115deg,#101510,#1b241a)}
+.hero:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(119deg,transparent 0 29px,#ffffff06 30px 31px);mask-image:linear-gradient(90deg,transparent 15%,black)}
+.hero-in{padding:34px 0;grid-template-columns: .82fr 1.18fr}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:'';width:30px;height:12px;background:repeating-linear-gradient(90deg,var(--lime) 0 7px,transparent 7px 10px);transform:skew(-24deg)}
+.hero h1{font-size:clamp(74px,9vw,136px);line-height:.96;margin-left:-.035em}
+.hero p{max-width:310px;margin-bottom:20px}
+.btn{transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.hero-visual{display:block;padding:0;max-height:none}
+.hero-visual:before{width:86%;left:9%;top:44%;transform:translateY(-50%) skew(-21deg);border:2px solid #ecffd12b}
+.hero-visual:after{height:175%;width:52%;left:26%;top:-42%;background:linear-gradient(90deg,#c6ff1a17 0 68%,transparent 68% 73%,#c6ff1a38 73% 79%,transparent 79% 84%,var(--lime) 84% 86%,transparent 86%);transform:skew(-28deg)}
+.stage{width:100%;height:clamp(273px,28vw,420px);position:relative;display:grid;place-items:center;padding:0;background:none;border:0;touch-action:pan-y pinch-zoom;filter:drop-shadow(0 22px 14px #0007)}
+.stage .crop{width:min(81%,36vw,540px);transform:rotate(-8deg);animation:enter .5s ease-out}
+@keyframes enter{from{opacity:0;translate:30px -10px;rotate:5deg}}
+.stage:hover .crop{scale:1.025}
+.stage .crop{transition:scale .3s}
+.hero-caption{position:relative;gap:12px;color:#fff;padding:10px 0 0;font-size:14px}
+.feature{background:none;border:0;text-align:left;padding:0}
+.feature strong{display:block;font-size:18px}
+.feature span{color:#dbe1d6}
+.controls{display:flex;align-items:center;gap:8px}
+.controls button,.save{width:43px;height:43px;display:grid;place-items:center;border:1px solid #ffffff60;background:#14191455;border-radius:50%}
+.controls button:hover{background:var(--lime);color:var(--ink)}
+.controls small{font:600 14px Arial;letter-spacing:.08em;margin-right:6px}
+.hero :focus-visible{outline-color:white}
+.catalog{padding-top:39px}
+.section-head{align-items:center;margin-bottom:22px}
+.filters{overflow:visible}
+.filter{min-height:42px}
+.item{position:relative;min-width:0}
+.card{width:100%;display:block}
+.photo.cut .crop{width:83%}
+.photo{border-radius:5px}
+.card:hover .photo.cut .crop{transform:scale(1.07) rotate(-4deg)}
+.save{position:absolute;top:9px;right:9px;background:#fffffff2;border:0}
+.save[aria-pressed=true]{background:var(--lime)}
+.save[aria-pressed=true] svg{fill:currentColor}
+.pix-price{color:#416407;font-weight:600;font-size:15px}
+.promo{background:var(--lime)}
+.promo p{color:#253417}
+html:has(dialog[open]){overflow:hidden}
+dialog[open]{animation:reveal .23s ease-out}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}}
+.close{position:sticky;float:right;margin:0 0 -40px;top:9px;right:9px;height:40px;width:40px}
+.detail{clear:both}
+.dphoto{padding:0;border:none;width:100%}
+.detail-info{gap:13px}
+.variant button{width:44px;height:44px}
+@media(max-width:900px){
+.hero-in{grid-template-columns: .88fr 1.12fr}
+.hero h1{font-size:10vw}
+.stage{height:31vw}
+.stage .crop{width:76%}
+.controls small{display:none}
+.nav nav{gap:12px}
+.nav .shop{font-size:14px}
+.detail{grid-template-columns:1fr 1.15fr}
+}
+@media(max-width:730px){
+.nav nav{display:none}
+.hero-in{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:24px 0 19px}
+.hero-copy{display:grid;grid-template-columns:1fr auto;align-items:center}
+.hero .eyebrow{grid-column:1/-1;font-size:11px;margin-bottom:12px}
+.hero h1{font-size:clamp(50px,14vw,84px);margin-bottom:0}
+.hero p{display:none}
+.hero .btn{font-size:14px;gap:9px;padding:10px 13px;min-height:44px}
+.stage{height:min(61vw,310px)}
+.stage .crop{width:min(79%,386px)}
+.hero-visual:after{height:165%;top:-65%;left:40%}
+.hero-caption{padding-top:4px}
+.feature strong{font-size:16px}
+.hero-visual:before{width:75%;left:14%}
+.catalog{padding-top:26px}
+.section-head{flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.section-head h2{font-size:34px}
+.filters{gap:2px}
+.filter{padding:8px 9px}
+.save{width:36px;height:36px;top:5px;right:5px}
+.save svg{width:18px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photo{aspect-ratio:1.05}
+.photo.cut .crop{translate:0 5%}.photo:not(.cut){aspect-ratio:1.22} .photo.cut{aspect-ratio:1.22}
+.pix-price{font-size:13px}
+.detail{grid-template-columns:1fr}
+.dphoto{min-height:0;height:min(54vw,265px)}
+.dphoto .crop{max-width:min(77%,350px)}
+.dphoto:not(.cut) .crop{max-width:min(100%,370px)}
+.detail-info{padding:16px;gap:11px}
+.size-grid{grid-template-columns:repeat(auto-fit,minmax(37px,1fr));gap:5px}
+.variant{gap:5px}
+}
+@media(max-width:380px){.hero .btn{font-size:13px;padding:10px}.filter{padding:7px 9px}.section-head h2{font-size:32px}.nav .shop{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
-<body>
+<body id="topo">
 <div class="top"><b>10% de desconto</b> no PIX</div>
-<header><div class="wrap nav"><a class="logo" href="#topo" aria-label="Chuta Aí, início">CHUTA <b>AÍ.</b></a><nav aria-label="Menu"><a href="#vitrine">Chuteiras</a><a href="#vitrine" data-filter="Campo">Campo</a><a href="#pix">Ofertas</a></nav><a class="shop" href="#vitrine">Ver coleção ↗</a></div></header>
-<main id="topo">
-<section class="hero"><div class="wrap hero-in"><div class="hero-copy"><div class="eyebrow">Coleção de campo</div><h1>O jogo<br>é <span>seu.</span></h1><p>Encontre a chuteira que combina com o seu estilo de jogo.</p><a class="btn" href="#vitrine">Explorar chuteiras <span aria-hidden="true">↗</span></a></div><div class="hero-visual" id="heroPhoto"><div class="hero-caption"><span>Chuteiras de campo</span><strong>R$ 400,00</strong></div></div></div></section>
-<section class="catalog wrap" id="vitrine"><div class="section-head"><div><h2>Chuteiras</h2><p>Escolha seu modelo e sua numeração.</p></div></div><div class="toolbar"><div class="filters" id="filters" aria-label="Tipo de solado"></div><select class="brand-filter" id="brandFilter" aria-label="Filtrar por marca"><option value="">Todas as marcas</option><option value="Nike">Nike</option><option value="Adidas">Adidas</option></select><span class="count" id="count" aria-live="polite"></span></div><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Nenhum modelo nesta categoria no momento.</p></section>
+<header><div class="wrap nav"><a class="logo" href="#topo" aria-label="Chuta Aí, início">CHUTA <b>AÍ.</b></a><nav aria-label="Menu"><a href="#vitrine">Chuteiras</a><a href="#vitrine" data-brand="Nike">Nike</a><a href="#vitrine" data-brand="Adidas">Adidas</a><a href="#pix">Ofertas</a></nav><a class="shop" href="#vitrine"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21 3 12C-3 4 7 -1 12 6 17 -1 27 4 21 12Z"/></svg><span id="saved">Favoritos</span></a></div></header>
+<main>
+<section class="hero"><div class="wrap hero-in"><div class="hero-copy"><div class="eyebrow">Coleção de campo</div><h1>O jogo<br>é <span>seu.</span></h1><p>Encontre a chuteira que combina com o seu estilo de jogo.</p><a class="btn" href="#vitrine">Ver coleção <span aria-hidden="true">↗</span></a></div><div class="hero-visual" id="heroPhoto"><button class="stage" aria-label="Ver destaque"></button>
+<div class="hero-caption"><button class="feature" aria-live="polite"></button>
+<div class="controls"><small id="index"></small><button id="prev" aria-label="Modelo anterior"><svg style="transform:rotate(180deg)" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12H22M14 4L22 12 14 20"/></svg></button><button id="next" aria-label="Próximo modelo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12H22M14 4L22 12 14 20"/></svg></button></div></div></div></div></section>
+<section class="catalog wrap" id="vitrine"><div class="section-head"><div><h2>Chuteiras</h2></div><div class="filters" id="filters" role="group" aria-label="Filtrar por marca"></div></div><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Toque no coração de uma chuteira para salvá-la aqui.</p></section>
 <section class="promo" id="pix"><div class="wrap"><div><h2>10% de desconto no PIX</h2><p>Modelos selecionados de R$ 400,00 por R$ 360,00 no PIX.</p></div><a class="btn" href="#vitrine">Ver chuteiras ↗</a></div></section>
 </main>
 <footer><div class="wrap footer-in"><a class="logo" href="#topo">CHUTA <b>AÍ.</b></a><small>Vitrine demonstrativa de aula · sem processamento de pagamento.</small></div></footer>
-<dialog id="dlg" aria-labelledby="detailName"><button class="close" id="close" aria-label="Fechar">×</button><div class="detail"><div class="dphoto" id="detailPhoto"></div><div class="detail-info"><div><span class="brand" id="detailBrand"></span><h2 id="detailName"></h2><div class="meta" id="detailColor"></div></div><div><span class="price">R$ 400,00</span><div class="pix-price">R$ 360,00 no PIX</div></div><div><label>Cores e modelos</label><div class="variant" id="variants"></div></div><div><label>Escolha o tamanho</label><div class="size-grid" id="sizes"></div><p class="notice">Numeração BR · disponibilidade sob consulta</p></div><button class="btn" id="order">Consultar pedido <span aria-hidden="true">↗</span></button><p class="demo">Demonstração: nenhuma cobrança será realizada.</p><div class="msg" role="status" id="msg"></div></div></div></dialog>
+<dialog id="dlg" aria-labelledby="detailName"><button class="close" id="close" aria-label="Fechar">×</button><div class="detail"><button class="dphoto" id="detailPhoto" aria-label="Ampliar foto"></button><div class="detail-info"><div><span class="brand" id="detailBrand"></span><h2 id="detailName"></h2><div class="meta" id="detailColor"></div></div><div><span class="price">R$ 400,00</span><div class="pix-price">R$ 360,00 no PIX</div></div><div><label>Modelos e cores</label><div class="variant" id="variants"></div></div><div><label>Escolha o tamanho</label><div class="size-grid" id="sizes"></div><p class="notice">Numeração BR · disponibilidade sob consulta</p></div><button class="btn" id="order">Simular pedido <span aria-hidden="true">↗</span></button><p class="demo">Demonstração: nenhuma cobrança será realizada.</p><div class="msg" role="status" id="msg"></div></div></div></dialog>
 <script>
 const $=s=>document.querySelector(s),sourceSize=1254,price=400;
 // Recortes preservam as fotos originais recebidas, sem alterar os modelos.
 const products=[
-{brand:'Nike',name:'Mercurial',color:'Laranja / preto',type:'Campo',img:'assets/nike.jpeg',box:[0,110,700,470],outline:[[0,448],[17,420],[88,355],[160,309],[232,239],[300,196],[355,168],[381,140],[414,133],[446,149],[452,172],[493,162],[541,161],[564,129],[600,131],[630,152],[650,192],[662,248],[674,295],[686,348],[677,408],[660,438],[641,464],[622,459],[610,426],[569,437],[561,463],[535,469],[510,446],[470,456],[425,474],[360,483],[288,513],[275,541],[244,543],[225,518],[156,524],[153,550],[125,550],[112,525],[67,521],[58,534],[34,529],[24,506],[10,491],[1,471]]},
-{brand:'Nike',name:'Chuteira de campo',color:'Verde menta / laranja',type:'Campo',img:'assets/nike.jpeg',box:[607,120,647,468],outline:[[618,485],[647,446],[695,399],[744,355],[789,310],[838,252],[889,205],[944,180],[979,168],[1003,147],[1029,145],[1039,163],[1027,188],[1051,192],[1102,169],[1134,149],[1151,145],[1177,168],[1198,210],[1216,257],[1234,302],[1254,354],[1254,402],[1240,426],[1221,449],[1208,451],[1205,430],[1158,444],[1140,472],[1106,477],[1095,457],[1014,483],[946,513],[894,522],[884,552],[860,565],[844,554],[815,540],[764,545],[753,568],[732,568],[719,549],[687,545],[675,559],[655,556],[644,536],[628,524],[618,508]]},
-{brand:'Nike',name:'Air Zoom',color:'Rosa / preto',type:'Campo',img:'assets/nike.jpeg',box:[0,646,700,454],outline:[[7,964],[20,933],[75,878],[154,839],[218,797],[267,752],[315,735],[357,712],[382,680],[407,677],[433,694],[459,705],[503,705],[541,688],[552,674],[571,682],[588,709],[626,720],[647,745],[663,791],[678,833],[686,872],[678,925],[658,960],[642,969],[631,945],[591,954],[574,981],[548,986],[533,967],[478,984],[427,1004],[379,1017],[318,1038],[284,1067],[261,1073],[243,1052],[198,1055],[175,1079],[150,1081],[134,1059],[87,1057],[65,1066],[51,1061],[46,1043],[20,1026],[8,1009]]},
-{brand:'Nike',name:'Chuteira de campo',color:'Verde petróleo / creme',type:'Campo',img:'assets/nike.jpeg',box:[583,653,671,492],outline:[[596,1010],[610,977],[664,927],[727,880],[780,844],[825,800],[862,752],[901,719],[948,704],[976,687],[994,684],[1016,696],[1020,722],[1055,739],[1099,733],[1130,704],[1145,679],[1168,678],[1189,695],[1207,723],[1223,760],[1234,799],[1247,852],[1254,887],[1254,940],[1242,971],[1229,989],[1209,992],[1200,974],[1141,995],[1116,1016],[1094,1018],[1085,1000],[1029,1024],[984,1052],[921,1080],[841,1096],[826,1121],[799,1125],[785,1107],[724,1106],[682,1112],[661,1125],[640,1114],[628,1090],[610,1073],[599,1050]]},
+{brand:'Nike',name:'Mercurial',color:'Laranja / preto',type:'Campo',img:'assets/nike.jpeg',box:[0,110,700,470],outline:[[4,461],[8,440],[24,418],[53,397],[143,343],[205,298],[265,253],[292,238],[321,201],[348,195],[414,139],[431,137],[446,145],[441,168],[478,186],[491,181],[503,187],[502,195],[521,202],[546,192],[569,166],[579,140],[596,131],[620,136],[643,160],[665,221],[677,268],[681,309],[678,370],[656,408],[646,435],[625,455],[613,458],[597,431],[578,424],[571,425],[563,461],[522,463],[514,444],[497,432],[445,441],[405,454],[380,471],[279,513],[272,536],[249,540],[233,518],[214,509],[178,510],[159,517],[149,547],[124,545],[115,526],[95,510],[67,505],[55,529],[36,523],[24,497],[7,479]]},
+{brand:'Nike',name:'Chuteira de campo',color:'Verde menta / laranja',type:'Campo',img:'assets/nike.jpeg',box:[607,120,647,468],outline:[[619,488],[628,465],[648,443],[756,366],[768,353],[791,342],[810,314],[842,300],[890,255],[953,208],[998,163],[1019,151],[1036,153],[1030,173],[1035,187],[1060,209],[1079,201],[1095,204],[1126,188],[1166,145],[1186,161],[1212,200],[1230,244],[1242,308],[1252,368],[1244,392],[1226,407],[1214,447],[1197,457],[1179,430],[1166,426],[1148,431],[1138,470],[1103,474],[1087,447],[1068,444],[1016,457],[977,470],[894,517],[885,547],[862,560],[851,560],[835,536],[819,526],[782,530],[770,539],[761,567],[737,565],[723,540],[710,532],[687,528],[680,532],[672,554],[657,549],[645,524],[625,505]]},
+{brand:'Nike',name:'Air Zoom',color:'Rosa / preto',type:'Campo',img:'assets/nike.jpeg',box:[0,646,700,454],outline:[[9,994],[16,972],[38,950],[151,875],[218,824],[280,785],[353,736],[402,677],[426,682],[422,700],[466,714],[511,724],[536,711],[568,676],[592,693],[619,718],[651,770],[669,827],[684,880],[681,902],[662,926],[652,963],[623,973],[603,948],[578,940],[570,955],[566,983],[536,983],[511,952],[499,944],[460,953],[402,976],[381,993],[323,1016],[315,1027],[313,1052],[282,1064],[266,1047],[229,1035],[194,1040],[178,1051],[171,1077],[144,1075],[119,1047],[104,1042],[89,1041],[78,1065],[56,1061],[41,1033],[23,1026],[13,1014]]},
+{brand:'Nike',name:'Chuteira de campo',color:'Verde petróleo / creme',type:'Campo',img:'assets/nike.jpeg',box:[583,653,671,492],outline:[[598,1040],[604,1016],[639,984],[747,901],[812,847],[860,804],[902,763],[927,752],[980,688],[996,684],[1016,695],[1012,716],[1043,739],[1066,749],[1088,749],[1106,740],[1135,712],[1141,692],[1159,680],[1175,679],[1203,713],[1224,754],[1241,804],[1252,886],[1234,933],[1228,971],[1201,984],[1183,966],[1169,960],[1152,960],[1142,1002],[1103,1004],[1088,978],[1030,997],[982,1016],[903,1065],[894,1093],[876,1106],[866,1107],[856,1093],[829,1084],[793,1087],[784,1099],[775,1123],[750,1122],[736,1101],[716,1089],[690,1090],[675,1116],[650,1111],[631,1083],[610,1073],[601,1057]]},
 {brand:'Adidas',name:'F50',color:'Branco / laranja',type:'Campo',img:'assets/adidas.jpeg',box:[5,75,615,504]},
 {brand:'Adidas',name:'Teamgeist',color:'Branco / dourado',type:'Campo',img:'assets/adidas.jpeg',box:[633,45,617,505]},
 {brand:'Adidas',name:'F50',color:'Rosa claro',type:'Campo',img:'assets/adidas.jpeg',box:[5,735,410,336]},
@@ -54,15 +157,61 @@ function art(p){
  el.style.setProperty('--ratio',w+'/'+h);el.style.setProperty('--bgsize',(sourceSize/w*100)+'% '+(sourceSize/h*100)+'%');el.style.setProperty('--bgpos',(x/(sourceSize-w)*100)+'% '+(y/(sourceSize-h)*100)+'%');
  el.style.setProperty('--filled',(sourceSize/w*100)+'% '+(sourceSize/h*100)+'%');if(p.outline)el.style.setProperty('--clip','polygon('+p.outline.map(([a,b])=>((a-x)/w*100).toFixed(2)+'% '+((b-y)/h*100).toFixed(2)+'%').join(',')+')');return el
 }
-$('#heroPhoto').prepend(art(products[0]));
-const rs=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});let category='Todas',selected=0,size=null;
-const cards=products.map((p,i)=>{const c=document.createElement('button');c.type='button';c.className='card';c.setAttribute('aria-label',p.brand+' '+p.name+', '+p.color+', '+rs(price));const photo=document.createElement('div');photo.className='photo'+(p.outline?' cut':'');photo.append(art(p));c.append(photo);const txt=document.createElement('div');txt.innerHTML='<span class="brand">'+p.brand+'</span><div class="name">'+p.name+'</div><div class="meta">'+p.color+' · Campo</div><span class="price">'+rs(price)+'</span><div class="pix-price">'+rs(price*.9)+' no PIX</div>';c.append(txt);c.onclick=()=>openProduct(i);$('#grid').append(c);return c});
-function filter(){const brand=$('#brandFilter').value;let n=0;cards.forEach((c,i)=>{c.hidden=!(category==='Todas'||products[i].type===category)||!!(brand&&products[i].brand!==brand);if(!c.hidden)n++});$('#count').textContent=n+' '+(n===1?'produto':'produtos');$('#empty').hidden=n!==0;[...$('#filters').children].forEach(el=>el.setAttribute('aria-pressed',el.textContent===category))}
-['Todas','Campo','Society','Futsal'].forEach(s=>{const b=document.createElement('button');b.type='button';b.className='filter';b.textContent=s;b.onclick=()=>{category=s;filter()};$('#filters').append(b)});$('#brandFilter').onchange=filter;document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',()=>{category=a.dataset.filter;filter()}));filter();
-function renderDetail(i){selected=i;size=null;const p=products[i];$('#detailName').textContent=p.name;$('#detailBrand').textContent=p.brand;$('#detailColor').textContent=p.color+' · Campo';const ph=$('#detailPhoto');ph.className='dphoto'+(p.outline?' cut':'');ph.replaceChildren(art(p));ph.onclick=()=>ph.classList.toggle('zoom');$('#msg').textContent='';const vs=$('#variants');vs.replaceChildren();products.forEach((v,j)=>{if(v.brand!==p.brand)return;const b=document.createElement('button');b.type='button';b.title=v.color;b.setAttribute('aria-label',v.name+' '+v.color);b.setAttribute('aria-pressed',i===j);b.append(art(v));b.onclick=()=>renderDetail(j);vs.append(b)});const ss=$('#sizes');ss.replaceChildren();[37,38,39,40,41,42,43].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='size';b.textContent=t;b.setAttribute('aria-pressed',false);b.onclick=()=>{size=t;[...ss.children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('#msg').textContent=''};ss.append(b)})}
-function openProduct(i){renderDetail(i);$('#dlg').showModal()}
+
+const stage=$('.stage'),feature=$('.feature');
+let slide=0,startX,swiped=false;
+function show(step){
+ slide=(slide+step+4)%4;
+ const p=products[slide];
+ stage.replaceChildren(art(p));
+ stage.setAttribute('aria-label','Ver '+p.brand+' '+p.name+' '+p.color);
+ feature.innerHTML='<strong>'+p.brand+' '+p.name+' ↗</strong><span>'+p.color+' · R$ 400</span>';
+ $('#index').textContent='0'+(slide+1)+' / 04';
+}
+stage.onpointerdown=e=>{startX=e.clientX;swiped=false;stage.setPointerCapture(e.pointerId)};
+stage.onpointerup=e=>{const d=e.clientX-startX;if(Math.abs(d)>40){swiped=true;show(d<0?1:-1)}};
+stage.onclick=e=>{if(!swiped||!e.detail)openProduct(slide)};
+feature.onclick=()=>openProduct(slide);
+$('#next').onclick=()=>show(1);
+$('#prev').onclick=()=>show(-1);
+show(0);
+const rs=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let category='Todas',selected=0,size=null,favorites=new Set();
+try{favorites=new Set(JSON.parse(localStorage.getItem('chuta-fav')||'[]').filter(i=>products[i]))}catch{}
+const cards=products.map((p,i)=>{const c=document.createElement('button');c.type='button';c.className='card';c.setAttribute('aria-label',p.brand+' '+p.name+', '+p.color+', '+rs(price));const photo=document.createElement('div');photo.className='photo'+(p.outline?' cut':'');photo.append(art(p));c.append(photo);const txt=document.createElement('div');txt.innerHTML='<span class="brand">'+p.brand+'</span><div class="name">'+p.name+'</div><div class="meta">'+p.color+' · Campo</div><span class="price">'+rs(price)+'</span><div class="pix-price">'+rs(price*.9)+' no PIX</div>';c.append(txt);c.onclick=()=>openProduct(i);const item=document.createElement('article'),save=document.createElement('button');
+item.className='item';save.className='save';save.innerHTML='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21 3 12C-3 4 7 -1 12 6 17 -1 27 4 21 12Z"/></svg>';
+save.setAttribute('aria-label','Favoritar '+p.brand+' '+p.name+' '+p.color);
+save.onclick=()=>{
+ if(favorites.has(i))favorites.delete(i);else favorites.add(i);
+ try{localStorage.setItem('chuta-fav',JSON.stringify([...favorites]))}catch{}
+ filter();
+};
+item.append(c,save);$('#grid').append(item);return item});
+
+function filter(){
+ let n=0;
+ cards.forEach((item,i)=>{
+ item.hidden=category==='Favoritos'?!favorites.has(i):category!=='Todas'&&category!==products[i].brand;
+ item.lastChild.setAttribute('aria-pressed',favorites.has(i));
+ if(!item.hidden)n++;
+ });
+ $('#saved').textContent='Favoritos ('+favorites.size+')';
+ $('.section-head h2').textContent=category==='Favoritos'?'Favoritos':'Chuteiras';
+ $('#empty').hidden=n>0;
+ for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.textContent===category);
+}
+for(const s of ['Todas','Nike','Adidas']){
+ const b=document.createElement('button');b.className='filter';b.textContent=s;
+ b.onclick=()=>{category=s;filter()};$('#filters').append(b);
+}
+document.querySelectorAll('a[href="#vitrine"]').forEach(a=>a.onclick=()=>{
+ category=a.classList.contains('shop')?'Favoritos':a.dataset.brand||'Todas';filter()
+});
+filter();
+function renderDetail(i){selected=i;size=null;const p=products[i];$('#detailName').textContent=p.name;$('#detailBrand').textContent=p.brand;$('#detailColor').textContent=p.color+' · Campo';const ph=$('#detailPhoto');ph.className='dphoto'+(p.outline?' cut':'');ph.replaceChildren(art(p));ph.setAttribute('aria-pressed',false);ph.onclick=()=>ph.setAttribute('aria-pressed',ph.classList.toggle('zoom'));$('#msg').textContent='';const vs=$('#variants');vs.replaceChildren();products.forEach((v,j)=>{if(v.brand!==p.brand)return;const b=document.createElement('button');b.type='button';b.title=v.color;b.setAttribute('aria-label',v.name+' '+v.color);b.setAttribute('aria-pressed',i===j);b.append(art(v));b.onclick=()=>renderDetail(j);vs.append(b)});const ss=$('#sizes');ss.replaceChildren();[37,38,39,40,41,42,43].forEach(t=>{const b=document.createElement('button');b.type='button';b.className='size';b.textContent=t;b.setAttribute('aria-pressed',false);b.onclick=()=>{size=t;[...ss.children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('#msg').textContent=''};ss.append(b)})}
+function openProduct(i){renderDetail(i);$('#dlg').showModal();$('#dlg').scrollTop=0}
 $('#close').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
-$('#order').onclick=()=>{const p=products[selected];$('#msg').textContent=size?'Solicitação demonstrativa:\n'+p.brand+' '+p.name+' — '+p.color+'\nTamanho '+size+' · '+rs(price)+'\nPIX: '+rs(price*.9):'Escolha uma numeração antes de consultar.'};
+$('#order').onclick=()=>{const p=products[selected];$('#msg').textContent=size?'Solicitação demonstrativa:\n'+p.brand+' '+p.name+' — '+p.color+'\nTamanho '+size+' · '+rs(price)+'\nPIX: '+rs(price*.9):'Escolha uma numeração antes de simular.';$('#msg').scrollIntoView({block:'nearest'})};
 </script>
 </body>
 </html>
